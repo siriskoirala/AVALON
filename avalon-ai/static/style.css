@@ -1,0 +1,299 @@
+/* ===== BASE ===== */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f8f9fb;
+  color: #222;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  width: 95%;
+  max-width: 960px;
+  margin-top: 24px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.game-clock {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* ===== PANELS ===== */
+.panel {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+  padding: 18px 22px;
+  margin-top: 16px;
+}
+
+.panel h2, .panel h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+/* ===== BUTTONS ===== */
+button {
+  background: #0077ff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  margin: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  background: #005fd1;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  background: #8cb5ff;
+}
+
+.primary {
+  background: #1f8b4c;
+}
+
+.primary:hover:not(:disabled) {
+  background: #166d3a;
+}
+
+.secondary {
+  background: #c0392b;
+}
+
+.secondary:hover:not(:disabled) {
+  background: #992d22;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ===== PLAYER LIST ===== */
+#players {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#players li {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+#phase-timer {
+  font-style: italic;
+  color: #444;
+}
+
+/* ===== PROPOSAL ===== */
+.proposal-section label {
+  display: inline-block;
+  margin: 4px 8px 4px 0;
+}
+
+.round-entry {
+  border: 1px solid #d9dbe8;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #f6f7ff;
+}
+
+/* ===== ACTION AREA ===== */
+.action-area {
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#replayBtn {
+  margin-top: 12px;
+}
+
+.action-card {
+  width: 100%;
+  max-width: 380px;
+  background: #eef2ff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+.action-card.mission {
+  background: #e0f7ff;
+}
+
+.action-card.assassin {
+  background: #ffe7df;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.action-card select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin: 8px 0 12px;
+}
+
+/* ===== CHAT ===== */
+.chat-log {
+  height: 240px;
+  overflow-y: auto;
+  background: #f0f0f0;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.chat-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+#chatInput {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+#chatInput:focus {
+  outline: none;
+  border-color: #0077ff;
+}
+
+/* ===== REPLAY MODAL ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 14px;
+  max-width: 720px;
+  width: 92%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 24px 26px;
+  position: relative;
+  box-shadow: 0 14px 40px rgba(20, 24, 51, 0.25);
+}
+
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: #555;
+}
+
+.close-button:hover {
+  color: #222;
+}
+
+.replay-summary ul {
+  margin: 6px 0 16px;
+  padding-left: 20px;
+}
+
+.replay-list li {
+  margin-bottom: 4px;
+}
+
+.replay-transcript {
+  border: 1px solid #e2e5f2;
+  border-radius: 10px;
+  padding: 12px;
+  background: #f7f8ff;
+  max-height: 320px;
+  overflow-y: auto;
+  font-size: 0.95rem;
+}
+
+.transcript-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.transcript-time {
+  color: #666;
+  font-family: "Roboto Mono", "Courier New", monospace;
+}
+
+.transcript-speaker {
+  font-weight: 600;
+  color: #2b2d42;
+}
+
+.transcript-message {
+  flex: 1;
+  color: #2c2e3b;
+}
+
+.transcript-ai {
+  font-weight: 400;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .container {
+    width: 98%;
+    margin-top: 12px;
+  }
+  .panel {
+    padding: 14px 16px;
+  }
+  button {
+    width: 100%;
+  }
+  .chat-controls {
+    flex-direction: column;
+  }
+  .modal-content {
+    width: 95%;
+    padding: 20px;
+  }
+  .replay-transcript {
+    max-height: 260px;
+  }
+}

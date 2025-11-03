@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Resistance: Avalon</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>🛡️ The Resistance: Avalon</h1>
+    <div id="gameClock" class="game-clock">Game Time: 00:00</div>
+
+    <div class="panel">
+      <p><strong>Lobby URL:</strong> <span id="lobby-url"></span></p>
+      <input id="name" placeholder="Enter your name">
+      <button id="joinBtn">Join</button>
+      <button id="readyBtn" disabled>Ready / Not Ready</button>
+      <button id="startBtn" disabled>Start Game</button>
+      <button id="endBtn" disabled>End Game</button>
+      <button id="newGameBtn" disabled>Start New Game</button>
+    </div>
+
+    <div class="panel">
+      <h2>Players</h2>
+      <ul id="players"></ul>
+
+      <div id="proposal-section" class="proposal-section hidden">
+        <h3>Propose Team</h3>
+        <p id="team-size"></p>
+        <div id="proposal-list"></div>
+        <button id="submitTeam">Submit Team</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Facilitator</h2>
+      <p id="phase"></p>
+      <p id="rejections"></p>
+      <p id="phase-timer" class="hidden"></p>
+    </div>
+
+    <div class="panel">
+      <h2>Rounds</h2>
+      <div id="rounds"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Actions</h2>
+      <div id="action-area" class="action-area"></div>
+      <button id="replayBtn" class="secondary hidden">View Replay</button>
+    </div>
+
+    <div class="panel">
+      <h2>Chat</h2>
+      <div id="chat" class="chat-log"></div>
+      <div class="chat-controls">
+        <input id="chatInput" placeholder="Type your message...">
+        <button id="sendBtn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="replayModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeReplay" class="close-button">×</button>
+      <h2>Game Replay</h2>
+      <div id="replaySummary" class="replay-summary"></div>
+      <h3>Transcript</h3>
+      <div id="replayTranscript" class="replay-transcript"></div>
+    </div>
+  </div>
+
+  <script src="/static/client.js"></script>
+</body>
+</html>
